@@ -1,13 +1,17 @@
 ---
 title: "Overview of basic features of ggplot"
-author: "Caleb Trujillo"
+author: "Dareen Padilla"
 date: "`r Sys.Date()`"
 output: html_document
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-pacman::p_load(tidyverse,nycflights13,gapminder,socviz)
+library(pacman)
+library(tidyverse)
+library(socviz)
+library(gapminder)
+library(shiny)
 ```
 
 ### Figure 3.13
@@ -16,10 +20,17 @@ Here you will make your figure. You can write a commit for each figure or error 
 
 ```{r 3.13 plot}
 
-p <- ggplot(data = gapminder,
-            mapping = aes(x = gdpPercap,
-                          y = lifeExp))
-p + geom_point() 
+p <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+
+p + geom_point(alpha = 0.3) + 
+  geom_smooth(method = "lm") + 
+  scale_x_log10(labels = scales::dollar) +
+  labs(title = "Economic Growth and Life Expectancy", 
+       subtitle = "Data points are country-years", 
+       caption = "Source: Gapminder.", 
+       x = "GDP Per Capita", 
+       y = "Life Expectancy in Years")
+  
 
 ```
 
@@ -28,12 +39,16 @@ p + geom_point()
 Here you will make your next figure.
 
 ```{r 3.16 plot}
-p <- ggplot(data = gapminder,
-            mapping = aes(x = gdpPercap,
-                          y = lifeExp,
-                          color = continent,
-                          fill = lifeExp))
-p + geom_smooth()
+mpg %>% 
+  ggplot(aes(x = manufacturer, fill = as.factor(year))) +
+  geom_bar(position = "stack") +
+  labs(title = "Car Data From 1998 to 2008", 
+       x = "Car Manufacturer", 
+       y = "Numbers of Car", 
+       fill = "Manufacturer Year") + 
+  theme(plot.title = element_text(hjust = 0.5, color = "black", size = 12), 
+        axis.text.x = element_text(angle = 60, hjust = 1))
+
 ```
 
 
