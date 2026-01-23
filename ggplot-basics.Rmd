@@ -22,9 +22,14 @@ Here you will make your figure. You can write a commit for each figure or error 
 
 p <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
 
-p + geom_point() + 
+p + geom_point(alpha = 0.3) + 
   geom_smooth(method = "lm") + 
-  scale_x_log10(labels = scales::dollar)
+  scale_x_log10(labels = scales::dollar) +
+  labs(title = "Economic Growth and Life Expectancy", 
+       subtitle = "Data points are country-years", 
+       caption = "Source: Gapminder.", 
+       x = "GDP Per Capita", 
+       y = "Life Expectancy in Years")
   
 
 ```
