@@ -7,11 +7,11 @@ output: html_document
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-install.packages("pacman")
-install.packages("tidyverse")
-install.packages("socviz")
-install.packages("gapminder")
-install.packages("shiny")
+library(pacman)
+library(tidyverse)
+library(socviz)
+library(gapminder)
+library(shiny)
 ```
 
 ### Figure 3.13
@@ -23,7 +23,7 @@ Here you will make your figure. You can write a commit for each figure or error 
 p <- ggplot(data = gapminder,
             mapping = aes(x = gdpPercap,
                           y = lifeExp))
-p + geom_point() 
+p + geom_point() + geom_smooth()
 
 ```
 
