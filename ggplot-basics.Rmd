@@ -20,12 +20,11 @@ Here you will make your figure. You can write a commit for each figure or error 
 
 ```{r 3.13 plot}
 
-p <- ggplot(data = gapminder,
-            mapping = aes(x = gdpPercap,
-                          y = lifeExp))
+p <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+
 p + geom_point() + 
   geom_smooth(method = "lm") + 
-  scale_x_log10()
+  scale_x_log10(labels = scales::dollar)
   
 
 ```
