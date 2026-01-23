@@ -42,9 +42,10 @@ Here you will make your next figure.
 p <- ggplot(data = gapminder,
             mapping = aes(x = gdpPercap,
                           y = lifeExp,
-                          color = continent,
-                          fill = lifeExp))
-p + geom_smooth()
+                          color = continent))
+p + geom_point() +
+  geom_smooth(method = "loess") + 
+  scale_x_log10()
 ```
 
 
