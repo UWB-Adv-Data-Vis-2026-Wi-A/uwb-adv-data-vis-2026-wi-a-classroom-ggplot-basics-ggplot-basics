@@ -7,7 +7,11 @@ output: html_document
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-pacman::p_load(tidyverse,nycflights13,gapminder,socviz)
+install.packages("pacman")
+install.packages("tidyverse")
+install.packages("socviz")
+install.packages("gapminder")
+install.packages("shiny")
 ```
 
 ### Figure 3.13
